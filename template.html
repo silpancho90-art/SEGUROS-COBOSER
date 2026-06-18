@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEX COMUNICA · Seguro Coboser</title>
+<style>
+  :root{
+    --azul:#0A1F44;        /* azul oscuro corporativo */
+    --azul-2:#0F2A5C;      /* azul medio */
+    --azul-3:#16356f;      /* azul claro para hover */
+    --verde:#39FF14;       /* verde neon BEX */
+    --verde-2:#27c40a;     /* verde mas sobrio */
+    --blanco:#ffffff;
+    --gris-bg:#eef2f8;
+    --gris-txt:#5b6b85;
+    --linea:#dde5f0;
+    --sombra:0 8px 30px rgba(10,31,68,.10);
+    --sombra-sm:0 2px 10px rgba(10,31,68,.08);
+    --radio:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--gris-bg);
+    color:var(--azul);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    background:linear-gradient(120deg,var(--azul) 0%,var(--azul-2) 60%,#13346e 100%);
+    color:var(--blanco);
+    padding:26px 20px 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    background:radial-gradient(circle,rgba(57,255,20,.18),transparent 70%);
+  }
+  .header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{
+    display:flex;align-items:center;gap:12px;
+  }
+  .logo-badge{
+    width:54px;height:54px;border-radius:14px;
+    background:var(--verde);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:22px;color:var(--azul);
+    box-shadow:0 0 22px rgba(57,255,20,.5);letter-spacing:-1px;
+  }
+  .logo h1{font-size:1.5rem;font-weight:800;letter-spacing:.5px}
+  .logo h1 span{color:var(--verde)}
+  .logo p{font-size:.8rem;opacity:.8;font-weight:400;margin-top:2px}
+  .header-tag{
+    margin-left:auto;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:600;
+    display:flex;align-items:center;gap:8px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--verde);box-shadow:0 0 8px var(--verde)}
+
+  /* ===== NAV TABS ===== */
+  nav{
+    background:var(--azul);position:sticky;top:0;z-index:30;
+    box-shadow:0 4px 16px rgba(10,31,68,.25);
+  }
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;gap:6px;padding:0 16px}
+  .tab-btn{
+    background:none;border:none;color:rgba(255,255,255,.7);
+    font-size:.95rem;font-weight:700;padding:16px 22px;cursor:pointer;
+    position:relative;transition:color .2s;display:flex;align-items:center;gap:9px;
+  }
+  .tab-btn svg{width:18px;height:18px}
+  .tab-btn:hover{color:#fff}
+  .tab-btn.active{color:#fff}
+  .tab-btn.active::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;
+    background:var(--verde);border-radius:3px 3px 0 0;box-shadow:0 0 10px var(--verde);
+  }
+
+  /* ===== LAYOUT ===== */
+  main{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
+  .panel{display:none;animation:fade .35s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .section-title{font-size:1.35rem;font-weight:800;margin-bottom:4px}
+  .section-sub{color:var(--gris-txt);font-size:.92rem;margin-bottom:20px}
+
+  /* ===== STAT STRIP ===== */
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .stat{
+    background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--sombra-sm);
+    flex:1;min-width:130px;border-left:4px solid var(--verde);
+  }
+  .stat .num{font-size:1.7rem;font-weight:900;color:var(--azul)}
+  .stat .lbl{font-size:.78rem;color:var(--gris-txt);text-transform:uppercase;letter-spacing:.5px}
+
+  /* ===== FILTROS ===== */
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{
+    border:1.5px solid var(--linea);background:#fff;color:var(--azul);
+    padding:9px 18px;border-radius:999px;font-size:.88rem;font-weight:700;cursor:pointer;
+    transition:all .18s;display:flex;align-items:center;gap:8px;
+  }
+  .chip:hover{border-color:var(--verde-2);transform:translateY(-1px)}
+  .chip.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .chip.active .badge{background:var(--verde);color:var(--azul)}
+  .chip .badge{
+    background:var(--gris-bg);color:var(--gris-txt);border-radius:999px;
+    font-size:.72rem;padding:1px 8px;font-weight:800;min-width:20px;text-align:center;
+  }
+
+  .search-wrap{position:relative;margin-bottom:18px;max-width:340px}
+  .search-wrap input{
+    width:100%;padding:11px 14px 11px 40px;border:1.5px solid var(--linea);
+    border-radius:12px;font-size:.9rem;outline:none;transition:border .2s;
+  }
+  .search-wrap input:focus{border-color:var(--verde-2)}
+  .search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--gris-txt)}
+
+  /* ===== TABLA ===== */
+  .table-card{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  thead th{
+    background:var(--azul);color:#fff;text-align:left;padding:14px 18px;
+    font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;font-weight:700;
+  }
+  tbody td{padding:13px 18px;border-bottom:1px solid var(--linea);font-size:.92rem}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:#f5f8fd}
+  tbody tr:last-child td{border-bottom:none}
+  .col-num{color:var(--gris-txt);font-weight:700;width:48px}
+  .nombre{font-weight:700}
+  .ciudad-pill{
+    display:inline-flex;align-items:center;gap:6px;background:#eaf1fb;color:var(--azul-2);
+    padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;
+  }
+  .ciudad-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--azul-2)}
+  .genero{font-size:.85rem;color:var(--gris-txt)}
+  .estado{
+    display:inline-flex;align-items:center;gap:6px;color:var(--verde-2);font-weight:700;font-size:.82rem;
+  }
+  .estado::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde-2);box-shadow:0 0 6px var(--verde-2)}
+  .empty{padding:40px;text-align:center;color:var(--gris-txt);font-style:italic}
+
+  /* ===== CATALOGO ===== */
+  .cat-hero{
+    background:linear-gradient(120deg,var(--azul),var(--azul-2));color:#fff;
+    border-radius:var(--radio);padding:26px;margin-bottom:22px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    box-shadow:var(--sombra);
+  }
+  .cat-hero h3{font-size:1.25rem;font-weight:800;margin-bottom:6px}
+  .cat-hero p{opacity:.85;font-size:.9rem;max-width:520px}
+  .btn-download{
+    background:var(--verde);color:var(--azul);border:none;font-weight:800;
+    padding:14px 24px;border-radius:12px;font-size:.95rem;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+    box-shadow:0 0 22px rgba(57,255,20,.45);transition:transform .15s;
+  }
+  .btn-download:hover{transform:translateY(-2px) scale(1.02)}
+  .btn-download svg{width:20px;height:20px}
+
+  .benef-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:26px}
+  .benef-card{
+    background:#fff;border-radius:14px;padding:20px;box-shadow:var(--sombra-sm);
+    border-top:4px solid var(--verde);position:relative;transition:transform .15s,box-shadow .15s;
+  }
+  .benef-card:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+  .benef-card .nro{
+    position:absolute;top:16px;right:18px;font-size:2.2rem;font-weight:900;color:#eef2f8;line-height:1;
+  }
+  .benef-card .ico{font-size:1.6rem;margin-bottom:10px}
+  .benef-card h4{font-size:1rem;font-weight:800;margin-bottom:10px;padding-right:30px}
+  .benef-card .meta{display:flex;flex-direction:column;gap:7px;font-size:.84rem}
+  .benef-card .meta div{display:flex;gap:7px}
+  .benef-card .meta b{color:var(--azul);min-width:74px;display:inline-block}
+  .benef-card .meta span{color:var(--gris-txt)}
+
+  .pdf-frame-wrap{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden}
+  .pdf-frame-wrap .bar{
+    background:var(--azul);color:#fff;padding:12px 18px;font-size:.85rem;font-weight:700;
+    display:flex;align-items:center;gap:9px;
+  }
+  .pdf-frame-wrap iframe,.pdf-frame-wrap embed{width:100%;height:78vh;min-height:520px;border:none;display:block}
+  .pdf-fallback{padding:18px;text-align:center;font-size:.85rem;color:var(--gris-txt)}
+
+  footer{text-align:center;color:var(--gris-txt);font-size:.8rem;padding:24px 16px;}
+  footer b{color:var(--azul)}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:680px){
+    .logo h1{font-size:1.25rem}
+    .header-tag{margin-left:0;width:100%;justify-content:center}
+    .tab-btn{padding:14px 14px;font-size:.85rem}
+    .tab-btn span{display:inline}
+    /* Tabla -> tarjetas en movil */
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{
+      padding:14px 16px;border-bottom:8px solid var(--gris-bg);
+      display:grid;grid-template-columns:auto 1fr;gap:4px 10px;
+    }
+    tbody td{border:none;padding:3px 0;display:flex;align-items:center;gap:8px}
+    tbody td::before{
+      content:attr(data-label);font-weight:800;font-size:.7rem;text-transform:uppercase;
+      color:var(--gris-txt);letter-spacing:.5px;min-width:78px;
+    }
+    .col-num{grid-column:1/-1}
+    .pdf-frame-wrap iframe,.pdf-frame-wrap embed{height:65vh}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-badge">BEX</div>
+      <div>
+        <h1>BEX <span>COMUNICA</span></h1>
+        <p>Beneficio corporativo · Seguro Coboser</p>
+      </div>
+    </div>
+    <div class="header-tag"><span class="dot"></span> Vigencia Junio 2026</div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" data-tab="beneficiarios">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Beneficiarios</span>
+    </button>
+    <button class="tab-btn" data-tab="catalogo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Catálogo de Beneficios</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- ============ PANEL BENEFICIARIOS ============ -->
+  <section id="beneficiarios" class="panel active">
+    <h2 class="section-title">Beneficiarios habilitados</h2>
+    <p class="section-sub">Colaboradores del equipo BEX afiliados al Seguro Coboser. Filtra por ciudad o busca por nombre.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Titulares</div></div>
+      <div class="stat"><div class="num" id="statCiudades">0</div><div class="lbl">Ciudades</div></div>
+      <div class="stat"><div class="num" id="statVisible">0</div><div class="lbl">En vista</div></div>
+    </div>
+
+    <div class="filtros" id="filtros"></div>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="buscar" placeholder="Buscar por nombre...">
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr><th class="col-num">#</th><th>Nombre completo</th><th>Ciudad</th><th>Género</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ PANEL CATALOGO ============ -->
+  <section id="catalogo" class="panel">
+    <h2 class="section-title">Catálogo de Beneficios</h2>
+    <p class="section-sub">Plan APPBENEFICIOS · BÁSICO. Documento oficial de coberturas y asistencias.</p>
+
+    <div class="cat-hero">
+      <div>
+        <h3>📄 Catálogo Oficial APPBENEFICIOS</h3>
+        <p>Documento condicionado de asistencias. Consúltalo en línea más abajo o descárgalo para tenerlo siempre a mano.</p>
+      </div>
+      <a class="btn-download" id="btnDescargar" download="CATALOGO_APPBENEFICIOS_BASICO.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Descargar Catálogo Oficial
+      </a>
+    </div>
+
+    <div class="benef-grid">
+      <div class="benef-card"><div class="nro">01</div><div class="ico">📞</div><h4>Mediphone / Telesalud</h4><div class="meta"><div><b>Cobertura</b><span>100% por evento</span></div><div><b>Límite</b><span>Sin límite · 24/7</span></div><div><b>Aplica a</b><span>Titular</span></div></div></div>
+      <div class="benef-card"><div class="nro">02</div><div class="ico">🩺</div><h4>Consultas Ambulatorias</h4><div class="meta"><div><b>Cobertura</b><span>100% por evento</span></div><div><b>Límite</b><span>Sin límite</span></div><div><b>Incluye</b><span>Med. General, Ginecología (mujeres), Traumatología (hombres)</span></div></div></div>
+      <div class="benef-card"><div class="nro">03</div><div class="ico">💊</div><h4>Descuento en Farmacias</h4><div class="meta"><div><b>Cobertura</b><span>20% de descuento (Farmacorp)</span></div><div><b>Límite</b><span>Hasta Bs. 700 / mes</span></div><div><b>Requisito</b><span>Receta médica + vademécum</span></div></div></div>
+      <div class="benef-card"><div class="nro">04</div><div class="ico">🧪</div><h4>Chequeo Preventivo</h4><div class="meta"><div><b>Cobertura</b><span>Hasta Bs. 300</span></div><div><b>Límite</b><span>1 vez al año</span></div><div><b>Incluye</b><span>Papanicolau o Antígeno Prostático</span></div></div></div>
+      <div class="benef-card"><div class="nro">05</div><div class="ico">🔬</div><h4>Laboratorio Simple</h4><div class="meta"><div><b>Cobertura</b><span>Hasta Bs. 150</span></div><div><b>Límite</b><span>3 eventos al año</span></div><div><b>Incluye</b><span>Orina, hemograma, glicemia</span></div></div></div>
+      <div class="benef-card"><div class="nro">06</div><div class="ico">🧠</div><h4>Asistencia Psicológica</h4><div class="meta"><div><b>Cobertura</b><span>100% por evento</span></div><div><b>Límite</b><span>3 veces al año</span></div><div><b>Modalidad</b><span>Virtual</span></div></div></div>
+      <div class="benef-card"><div class="nro">07</div><div class="ico">🥗</div><h4>Asistencia Nutrición</h4><div class="meta"><div><b>Cobertura</b><span>100% por evento</span></div><div><b>Límite</b><span>3 veces al año</span></div><div><b>Modalidad</b><span>Virtual</span></div></div></div>
+      <div class="benef-card"><div class="nro">08</div><div class="ico">🦷</div><h4>Beneficio Odontológico</h4><div class="meta"><div><b>Cobertura</b><span>100% por evento</span></div><div><b>Límite</b><span>1 vez al año</span></div><div><b>Nota</b><span>Limpieza dental · desde el 4º mes</span></div></div></div>
+    </div>
+
+    <div class="pdf-frame-wrap">
+      <div class="bar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Documento oficial · CATÁLOGO APPBENEFICIOS BÁSICO
+      </div>
+      <iframe id="pdfFrame" title="Catálogo APPBENEFICIOS"></iframe>
+      <div class="pdf-fallback">
+        ¿No visualizas el documento? Usa el botón <b>“Descargar Catálogo Oficial”</b> en la parte superior.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>BEX COMUNICA</b> · Comunicado interno del equipo BEX · Seguro Coboser — Plan APPBENEFICIOS Básico.<br>
+  Total de titulares habilitados: <b>__TOTAL__</b>. La información de coberturas se rige por el documento oficial adjunto.
+</footer>
+
+<script>
+  /* ===== DATOS ===== */
+  const BENEFICIARIOS = /*__DATA__*/;
+  const PDF_DATA = "data:application/pdf;base64,__PDF_B64__";
+
+  /* ===== TABS ===== */
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      if(btn.dataset.tab==='catalogo') loadPdf();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+
+  /* ===== PDF (carga diferida) ===== */
+  let pdfLoaded=false;
+  function loadPdf(){
+    if(pdfLoaded) return;
+    document.getElementById('pdfFrame').src = PDF_DATA;
+    document.getElementById('btnDescargar').href = PDF_DATA;
+    pdfLoaded=true;
+  }
+  // El boton de descarga siempre debe funcionar aunque no se abra la pestana
+  document.getElementById('btnDescargar').href = PDF_DATA;
+
+  /* ===== FILTROS + TABLA ===== */
+  const CIUDADES = ['LA PAZ','SANTA CRUZ','COCHABAMBA','SUCRE','ORURO'];
+  let filtroActivo = 'TODOS';
+  let termino = '';
+
+  function contarCiudad(c){
+    if(c==='TODOS') return BENEFICIARIOS.length;
+    return BENEFICIARIOS.filter(b=>b.ciudadKey===c).length;
+  }
+
+  function renderFiltros(){
+    const cont = document.getElementById('filtros');
+    const opciones = ['TODOS',...CIUDADES.filter(c=>contarCiudad(c)>0)];
+    cont.innerHTML = opciones.map(c=>{
+      const label = c==='TODOS' ? 'Todos' : c.charAt(0)+c.slice(1).toLowerCase();
+      const act = c===filtroActivo ? 'active' : '';
+      return `<button class="chip ${act}" data-ciudad="${c}">${label}<span class="badge">${contarCiudad(c)}</span></button>`;
+    }).join('');
+    cont.querySelectorAll('.chip').forEach(ch=>{
+      ch.addEventListener('click',()=>{ filtroActivo = ch.dataset.ciudad; renderFiltros(); renderTabla(); });
+    });
+  }
+
+  function renderTabla(){
+    const tbody = document.getElementById('tbody');
+    let lista = BENEFICIARIOS;
+    if(filtroActivo!=='TODOS') lista = lista.filter(b=>b.ciudadKey===filtroActivo);
+    if(termino) lista = lista.filter(b=>b.nombre.toLowerCase().includes(termino));
+
+    if(lista.length===0){
+      tbody.innerHTML = `<tr><td colspan="5" class="empty">No se encontraron beneficiarios con esos criterios.</td></tr>`;
+    } else {
+      tbody.innerHTML = lista.map((b,i)=>`
+        <tr>
+          <td class="col-num" data-label="#">${i+1}</td>
+          <td class="nombre" data-label="Nombre">${b.nombre}</td>
+          <td data-label="Ciudad"><span class="ciudad-pill">${b.ciudad}</span></td>
+          <td class="genero" data-label="Género">${b.genero}</td>
+          <td data-label="Estado"><span class="estado">${b.estado}</span></td>
+        </tr>`).join('');
+    }
+    document.getElementById('statVisible').textContent = lista.length;
+  }
+
+  document.getElementById('buscar').addEventListener('input',e=>{
+    termino = e.target.value.trim().toLowerCase();
+    renderTabla();
+  });
+
+  /* ===== INIT ===== */
+  document.getElementById('statTotal').textContent = BENEFICIARIOS.length;
+  document.getElementById('statCiudades').textContent = new Set(BENEFICIARIOS.map(b=>b.ciudadKey)).size;
+  renderFiltros();
+  renderTabla();
+</script>
+</body>
+</html>
